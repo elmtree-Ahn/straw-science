@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>빨대 하나로 네 가지 도전! | 어게인 실험과학 수학학원</title>
+<meta name="description" content="터치로 알아보는 대기압 · 힘의 집중 · 정전기 · 사이펀 현상">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6fbff; --ice:#e3f3fd; --ice2:#bfe4fb; --blue:#3a9ae0; --blue-d:#2476b8; --cloud:#ffffff;
+  --org:#ffc933; --org-d:#8a6400; --org-s:#fff7d9;
+  --mint:#dff4fd; --mint2:#86cdf2; --mint-d:#2476b8;
+  --red:#d9363e; --red-d:#c25400; --red-s:#fff0c2;
+  --pur:#1f78bd; --pur-s:#f1ecfa;
+  --ink:#33414f; --sub:#6c7a8a; --line:#d3e7f5;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:500}
+body{min-height:100vh;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;overflow-x:hidden;
+  background:linear-gradient(90deg,rgba(58,154,224,.06) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(rgba(58,154,224,.06) 1px,transparent 1px) 0 0/34px 34px,
+  radial-gradient(circle at 0% 0%,#fff3c4 0 240px,transparent 420px),radial-gradient(circle at 100% 30%,#dff1fd 0 220px,transparent 420px),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+.bbtn{font-family:"Jua",sans-serif;font-size:22px;min-height:62px;min-width:150px;padding:10px 28px;color:#fff;background:#2c86c9;border-radius:999px;
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 5px 0 var(--blue-d);word-break:keep-all}
+.bbtn:active{transform:translateY(3px)}
+.bbtn:disabled{opacity:.35;cursor:default}
+.bbtn.org{color:#4d3800;background:var(--org);box-shadow:inset 0 -6px 0 rgba(0,0,0,.1),0 5px 0 var(--org-d)}
+.bbtn.white{background:#fff;color:var(--blue-d);box-shadow:inset 0 -6px 0 rgba(0,0,0,.05),0 5px 0 var(--line)}
+.bbtn.pulse{animation:pulse 1.2s infinite}
+.bbtn[hidden]{display:none}
+
+header{position:sticky;top:0;z-index:30;background:var(--cloud);box-shadow:0 3px 0 var(--line);padding:10px 16px}
+.head-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;flex:none}
+.titles{flex:1;min-width:0}
+.titles .brand{font-family:"Jua",sans-serif;font-size:16px;color:var(--sub)}
+.titles h1{margin:0;font-family:"Jua",sans-serif;font-weight:400;font-size:clamp(22px,4vw,34px);color:var(--pur);line-height:1.15;word-break:keep-all}
+.share{min-width:0;font-size:18px;min-height:54px;padding:8px 22px;display:flex;align-items:center;gap:6px;flex:none}
+
+nav{max-width:1100px;width:100%;margin:14px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tab{position:relative;min-height:64px;border-radius:20px;background:#fff;font-family:"Jua",sans-serif;font-size:clamp(15px,1.9vw,19px);line-height:1.2;padding:6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:3px solid transparent;box-shadow:0 3px 0 var(--line);word-break:keep-all;text-align:center}
+.tab .n{width:24px;height:24px;border-radius:50%;background:var(--ice2);color:var(--blue-d);font-size:14px;display:grid;place-items:center}
+.tab.on{background:var(--org-s);border-color:var(--org)}
+.tab.on .n{background:var(--org);color:#4d3800}
+.tab .star{position:absolute;top:-10px;right:-4px;font-size:22px;display:none}
+.tab.done .star{display:block;animation:pop .5s}
+
+main{flex:1;max-width:1100px;width:100%;margin:0 auto;padding:16px}
+.panel{display:none;animation:fadein .3s}
+.panel.on{display:block}
+.coach{display:flex;align-items:flex-end;gap:10px;margin:4px 0 12px}
+.coach svg{width:64px;height:64px;flex:none;animation:float 2.4s ease-in-out infinite}
+.bubble{position:relative;flex:1;min-width:0;background:#fff;border:3px solid var(--ice2);border-radius:22px;padding:12px 18px;font-family:"Jua",sans-serif;
+  font-size:clamp(18px,2.4vw,24px);line-height:1.45;word-break:keep-all;min-height:58px}
+.bubble::before{content:"";position:absolute;left:-14px;bottom:16px;border:10px solid transparent;border-right:14px solid var(--ice2);border-left:0}
+.bubble b{font-weight:400;color:var(--red-d)}
+.bubble b.c{color:var(--blue-d)}
+.bubble.new{animation:pop .4s}
+.card{display:none;margin:16px auto 0;max-width:880px;border-radius:24px;background:var(--mint);border:4px solid var(--mint2);padding:16px 20px;
+  font-family:"Jua",sans-serif;font-size:clamp(19px,2.5vw,24px);text-align:center;line-height:1.5;color:#17598c;word-break:keep-all}
+.card.on{display:block;animation:pop .5s}
+.card .big{display:block;font-size:1.3em;color:#0f4a78}
+.stage{position:relative;width:100%;margin:0 auto;border-radius:28px;overflow:hidden;touch-action:none;box-shadow:0 6px 0 var(--line);background:#f4fbff}
+.stage>svg{display:block;width:100%;height:auto;touch-action:none}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.cap{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:#fff3c4;border:3px solid #ffd666;border-radius:999px;padding:5px 16px;font-family:"Jua",sans-serif;
+  font-size:clamp(13px,2vw,21px);white-space:nowrap;z-index:5;max-width:96%;pointer-events:none}
+.cap.hot{background:var(--red-s);border-color:var(--red);color:var(--red-d)}
+.cap.cold{background:var(--ice);border-color:var(--blue);color:var(--blue-d)}
+.cap[hidden]{display:none}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.pills span{font-family:"Jua",sans-serif;font-size:clamp(15px,2vw,20px);background:#fff;border:3px solid var(--ice2);border-radius:999px;padding:4px 14px;color:var(--sub)}
+.pills span.ok{background:var(--mint);border-color:var(--mint2);color:#17598c}
+.pills span.now{background:var(--org-s);border-color:var(--org);color:var(--org-d)}
+.ring{fill:none;stroke:var(--org);stroke-width:8;stroke-dasharray:22 16}
+.tapme{cursor:pointer}
+.cmp{display:none;max-width:880px;margin:16px auto 0;background:#fff;border-radius:24px;box-shadow:0 4px 0 var(--line);padding:10px}
+.cmp.on{display:block;animation:pop .5s}
+.cmp svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.cmp .t{font-family:"Jua",sans-serif;font-size:clamp(18px,2.4vw,23px);text-align:center;color:var(--ink);word-break:keep-all;padding:4px 10px 8px}
+.words{max-width:880px;margin:16px auto 0;display:none;gap:10px}
+.words.on{display:grid;animation:fadein .4s}
+.words div{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:10px 18px;box-shadow:0 3px 0 var(--line);font-size:clamp(16px,2.2vw,21px);word-break:keep-all;line-height:1.4}
+.words b{font-family:"Jua",sans-serif;font-weight:400;font-size:1.2em;min-width:4.6em;text-align:center;border-radius:999px;padding:4px 12px;flex:none;background:var(--red-s);color:var(--red-d)}
+.words .d b{background:var(--ice);color:var(--blue-d)}
+.words .m b{background:var(--mint);color:#17598c}
+.card,.words,.cmp{scroll-margin-top:90px}
+/* O/X 퀴즈 */
+.dots{display:flex;gap:10px;justify-content:center;margin:6px 0 12px}
+.dots i{width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--ice2);font-style:normal;font-family:"Jua",sans-serif;font-size:17px;color:var(--blue-d);display:grid;place-items:center}
+.dots i.now{border-color:var(--org);background:var(--org-s);color:var(--org-d)}
+.dots i.ok{background:var(--mint2);border-color:var(--mint-d);color:#fff}
+.qbox{max-width:880px;margin:0 auto;background:#fff;border:4px solid var(--ice2);border-radius:26px;padding:20px;text-align:center;font-family:"Jua",sans-serif;
+  font-size:clamp(22px,3.4vw,34px);line-height:1.4;word-break:keep-all;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.qbox small{font-size:.55em;color:var(--sub)}
+.ox{display:flex;gap:24px;justify-content:center;margin-top:18px}
+.oxb{width:clamp(120px,24vw,180px);height:clamp(120px,24vw,180px);border-radius:32px;background:#fff;font-family:"Jua",sans-serif;font-size:clamp(70px,14vw,110px);line-height:1;
+  display:grid;place-items:center;box-shadow:inset 0 -8px 0 rgba(0,0,0,.06),0 6px 0 var(--line)}
+.oxb.o{color:var(--blue);border:5px solid var(--blue)}
+.oxb.x{color:#f08a00;border:5px solid var(--org)}
+.oxb:active{transform:translateY(4px)}
+.oxb:disabled{opacity:.4}
+.oxb.pick{background:var(--mint)}
+.qfb{min-height:64px;margin:16px auto 0;max-width:880px;border-radius:20px;padding:10px 16px;font-family:"Jua",sans-serif;font-size:clamp(18px,2.4vw,23px);
+  text-align:center;line-height:1.4;word-break:keep-all;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--sub)}
+.qfb.good{background:var(--mint);color:#17598c;animation:pop .4s}
+.qfb.bad{background:#fff3c4;color:#8a6400;animation:shake .4s}
+
+footer{margin-top:28px;background:var(--blue-d);color:#fff;text-align:center;padding:20px 16px 26px}
+footer .brand{font-family:"Jua",sans-serif;font-size:22px}
+footer .tel{margin-top:4px;font-size:18px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:#fff;font-family:"Jua",sans-serif;font-size:20px;padding:14px 26px;border-radius:999px;z-index:70;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.fly{position:fixed;bottom:-160px;width:70px;z-index:58;pointer-events:none;animation:upup linear forwards}
+.fly svg{display:block;width:100%;height:auto;animation:sway 1.1s ease-in-out infinite alternate}
+
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{margin-left:0}25%{margin-left:-7px}75%{margin-left:7px}}
+@keyframes float{50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes upup{to{transform:translateY(calc(-100vh - 320px))}}
+@keyframes sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@media (max-width:760px){
+  nav{grid-template-columns:repeat(3,1fr);gap:6px}
+  .tab{font-size:14px;min-height:58px;border-radius:14px}
+  .share{padding:8px 16px}
+  .titles .brand{font-size:13px}
+  .coach svg{width:50px;height:50px}
+  .bbtn{font-size:19px;padding:10px 20px}
+  .cap{position:static;transform:none;display:block;width:fit-content;margin:8px auto;white-space:normal;text-align:center;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.play{display:grid;grid-template-columns:minmax(0,max(480px,calc((100vh - 348px)*1.6))) 200px;gap:16px;justify-content:center;align-items:center}
+.bubble{min-height:calc(2.9em + 30px);display:block;align-content:center}
+@media (min-width:761px){#cap3{left:auto;right:1.5%;bottom:7%;transform:none;white-space:normal;width:23%;border-radius:18px;text-align:center;word-break:keep-all}}
+.titles h1 span{display:inline-block;white-space:nowrap}
+.side{display:flex;flex-direction:column;gap:16px}
+.side .bbtn{min-width:0;width:100%;padding:10px 8px;min-height:70px;line-height:1.2}
+.side .bbtn[aria-pressed=true]{background:#2c86c9;color:#fff;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 5px 0 var(--blue-d)}
+.picks{display:flex;flex-direction:column;gap:10px}
+.picks button{font-family:"Jua",sans-serif;font-size:21px;min-height:58px;border-radius:18px;background:#fff;border:4px solid var(--ice2);color:var(--sub);word-break:keep-all}
+.picks button.on{border-color:var(--org);background:var(--org-s);color:#6b4e00}
+.t{font-family:"Jua",sans-serif;font-size:44px}.t.s{font-size:38px}
+.stage text{pointer-events:none}
+#dots3 .in{animation:fadein .4s}
+.t2{font-family:"Jua",sans-serif;font-size:clamp(18px,2.4vw,23px);text-align:center;word-break:keep-all;padding:4px 10px 8px;line-height:1.45}
+@media (max-width:760px){
+  main{padding:12px}
+  .bubble{min-height:calc(4.35em + 30px);padding:12px 14px}.bubble br{display:none}
+  .play{grid-template-columns:minmax(0,1fr);gap:10px}
+  .stage{border-radius:18px}
+  .side{flex-flow:row wrap;gap:10px;justify-content:center}
+  .side .bbtn{flex:1 1 30%;min-height:60px;font-size:18px}
+  .picks{flex-direction:row;flex:1 1 100%}.picks button{flex:1;font-size:18px;min-height:52px}
+  .play .cap{font-size:15px;margin:6px auto;padding:3px 12px;word-break:keep-all}
+  .cap[hidden]{display:block;visibility:hidden}.cap[hidden]::before{content:"."}
+  .words div{flex-direction:column;align-items:flex-start;gap:6px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <svg class="logo" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#strawIcon"/></svg>
+    <div class="titles">
+      <div class="brand">어게인 실험과학 수학학원</div>
+      <h1><span>빨대 하나로</span> <span>네 가지 도전!</span></h1>
+    </div>
+    <button class="bbtn white share" id="share" aria-label="공유하기">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2476b8" stroke-width="2.6" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      <span>공유하기</span>
+    </button>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 물이 든 빨대 (얼굴 없음) -->
+    <g id="strawIcon"><circle r="54" fill="#e3f3fd" stroke="#8ccdf2" stroke-width="5"/><g transform="rotate(20)"><rect x="-13" y="-42" width="26" height="84" rx="5" fill="#fff" stroke="#f5b400" stroke-width="5"/><rect x="-9" y="0" width="18" height="38" fill="#3a9ae0"/></g></g>
+    <g id="dropIcon"><path d="M0 -48 C22 -14 36 4 36 22 A36 36 0 0 1 -36 22 C-36 4 -22 -14 0 -48Z" fill="#6dbff0" stroke="#2476b8" stroke-width="5"/><ellipse cx="-14" cy="22" rx="7" ry="13" fill="#fff" opacity=".6"/></g>
+    <!-- 손가락 : 끝이 (0,0), 위로 뻗음 -->
+    <g id="finger"><path d="M-36 -200 V-36 A36 36 0 0 0 36 -36 V-200" fill="#ffe3c4" stroke="#e0a273" stroke-width="6" stroke-linejoin="round"/><path d="M-19 -44 V-30 A19 19 0 0 0 19 -30 V-44 Q0 -56 -19 -44Z" fill="#fff3e6" stroke="#e8b48c" stroke-width="4"/><path d="M-20 -112 Q0 -104 20 -112" fill="none" stroke="#e8b48c" stroke-width="4" stroke-linecap="round"/></g>
+    <g id="eDot"><circle r="13" fill="#ffd21f" stroke="#b98700" stroke-width="4"/><path d="M3 -7 L-4 1 H1 L-2 8 L5 -1 H0Z" fill="#7a5600"/></g>
+  </defs>
+</svg>
+
+<nav id="tabs">
+  <button class="tab on"><span class="n">1</span>대기압<span class="star">⭐</span></button>
+  <button class="tab"><span class="n">2</span>힘의 집중<span class="star">⭐</span></button>
+  <button class="tab"><span class="n">3</span>정전기<span class="star">⭐</span></button>
+  <button class="tab"><span class="n">4</span>사이펀 현상<span class="star">⭐</span></button>
+  <button class="tab"><span class="n">5</span>O/X 퀴즈<span class="star">⭐</span></button>
+</nav>
+
+<main>
+<!-- 1. 대기압 -->
+<section class="panel on" id="p1">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#strawIcon"/></svg><div class="bubble" id="b1"></div></div>
+  <div class="play">
+    <div class="stage">
+      <svg id="s1" viewBox="0 0 1200 750" role="img" aria-label="물이 든 A컵과 빈 B컵 사이에서 빨대를 끌어 물을 옮기는 그림">
+        <rect width="1200" height="750" fill="#f1faff"/>
+        <rect y="650" width="1200" height="100" fill="#ffeeb8"/><path d="M0 650H1200" stroke="#f0cf6b" stroke-width="6"/>
+        <ellipse id="pud1" cx="600" cy="668" rx="0" ry="12" fill="#6dbff0"/>
+        <rect id="wA1" x="135" width="310" fill="#6dbff0"/><rect id="wB1" x="755" width="310" fill="#6dbff0"/>
+        <g id="straw1">
+          <rect id="sBack1" y="-260" height="260" rx="5" fill="#fff" opacity=".85"/>
+          <rect id="sWat1" fill="#2f8fd8"/>
+          <rect id="sLine1" y="-260" height="260" rx="5" fill="none" stroke="#f5b400" stroke-width="7"/>
+        </g>
+        <rect id="fall1" fill="#2f8fd8" rx="6"/>
+        <g fill="none" stroke="#7fb4d8" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path d="M130 400V650H450V400"/><path d="M750 400V650H1070V400"/></g>
+        <g class="t" text-anchor="middle"><text x="66" y="636" fill="#2476b8">A컵</text><text x="1134" y="636" fill="#2476b8">B컵</text></g>
+        <g id="air1"></g>
+        <g id="hold1" pointer-events="none"><use id="fing1" href="#finger" transform="translate(-14 -262) rotate(78)"/><rect id="ring1" class="ring" x="-60" y="-280" width="120" height="300" rx="40"/></g>
+        <rect id="hit1" class="tapme" x="-100" y="-300" width="200" height="360" fill="transparent"/>
+      </svg>
+      <div class="cap" id="cap1" hidden></div>
+    </div>
+    <div class="side">
+      <button class="bbtn org" id="cov1"></button>
+      <div class="picks" id="pick1"><button data-k="thin">가는 빨대</button><button data-k="fat">굵은 빨대</button></div>
+      <button class="bbtn white" id="re1">처음부터</button>
+    </div>
+  </div>
+  <div class="pills" id="cnt1"></div>
+  <div class="card" id="c1"><span class="big">우리 주변의 공기가 물체를 누르는 힘을 대기압이라고 해요!</span>손가락이 물을 붙잡은 것이 아니에요. 공기가 아래에서 물을 받쳐 준 거예요.</div>
+  <div class="cmp" id="cmp1">
+    <svg viewBox="0 0 560 250" aria-label="열 번 옮긴 물의 높이 비교">
+      <rect x="66" y="152" width="148" height="38" fill="#6dbff0"/><rect x="346" y="82" width="148" height="108" fill="#6dbff0"/>
+      <g fill="none" stroke="#7fb4d8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M62 40V192H218V40"/><path d="M342 40V192H498V40"/></g>
+      <rect x="134" y="12" width="12" height="150" fill="#fff" stroke="#f5b400" stroke-width="4"/><rect x="406" y="12" width="28" height="150" fill="#fff" stroke="#f5b400" stroke-width="4"/>
+      <g font-family="Jua" font-size="30" text-anchor="middle" fill="#2476b8"><text x="140" y="234">가는 빨대</text><text x="420" y="234">굵은 빨대</text></g>
+    </svg>
+    <div class="t2">똑같이 열 번 옮기면 굵은 빨대가 물을 더 많이 옮겨요. 속이 넓어서 한 번에 물이 더 많이 들어가요.</div>
+  </div>
+  <div class="words" id="w1"><div><b>대기압</b>우리 주변의 공기가 물체를 누르는 힘</div></div>
+</section>
+
+<!-- 2. 힘의 집중 -->
+<section class="panel" id="p2">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#strawIcon"/></svg><div class="bubble" id="b2"></div></div>
+  <div class="play">
+    <div class="stage">
+      <svg id="s2" viewBox="0 0 1200 750" role="img" aria-label="손가락과 압정으로 게시판을 누르고, 빨대를 감자에 꽂아 보는 그림">
+        <rect width="1200" height="750" fill="#f1faff"/>
+        <g id="wall2">
+          <rect x="800" y="30" width="330" height="690" fill="#f3d9a2"/><rect x="800" y="30" width="330" height="26" fill="#b98a4a"/><rect x="800" y="694" width="330" height="26" fill="#b98a4a"/><path d="M800 30V720" stroke="#c99a52" stroke-width="9"/>
+          <text class="t" x="965" y="120" text-anchor="middle" fill="#7a5200">게시판</text>
+          <g id="fx2"></g><g id="tool2"></g>
+        </g>
+        <g id="pot2">
+          <rect x="180" y="655" width="840" height="26" rx="13" fill="#9fc9e6"/>
+          <path d="M255 560 C250 450 420 408 600 410 C790 408 950 455 945 560 C940 640 800 662 600 662 C400 662 260 640 255 560Z" fill="#f6dd9c" stroke="#b98a4a" stroke-width="12"/>
+          <g fill="#d9b46c"><circle cx="340" cy="530" r="7"/><circle cx="840" cy="500" r="7"/><circle cx="780" cy="600" r="6"/><circle cx="420" cy="610" r="6"/></g>
+          <text class="t" x="370" y="585" text-anchor="middle" fill="#8a6400">감자</text>
+          <g id="straw2"></g>
+        </g>
+        <rect id="hit2" class="tapme" fill="transparent"/>
+        <rect id="ring2" class="ring" rx="40"/>
+      </svg>
+      <div class="cap" id="cap2" hidden></div>
+    </div>
+    <div class="side">
+      <div class="picks" id="pick2"><button data-k="finger">손가락</button><button data-k="tack">압정</button><button data-k="straw">빨대</button></div>
+      <button class="bbtn org" id="cov2"></button>
+      <button class="bbtn white" id="re2">처음부터</button>
+    </div>
+  </div>
+  <div class="pills" id="cnt2"></div>
+  <div class="card" id="c2"><span class="big">누르는 힘이 좁은 곳에 모이는 것을 힘의 집중이라고 해요!</span>윗구멍을 막으면 갇힌 공기가 안쪽에서 빨대 벽을 밀어, 빨대가 덜 휘고 더 깊이 들어가요.</div>
+  <div class="words" id="w2">
+    <div><b>힘의 집중</b>누르는 힘이 좁은 곳에 모이는 것</div>
+    <div class="d"><b>같은 힘</b>압정이 힘을 더 크게 만든 것이 아니에요. 같은 힘이 좁은 곳에 모인 거예요.</div>
+  </div>
+</section>
+
+<!-- 3. 정전기 -->
+<section class="panel" id="p3">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#strawIcon"/></svg><div class="bubble" id="b3"></div></div>
+  <div class="play">
+    <div class="stage">
+      <svg id="s3" viewBox="0 0 1200 750" role="img" aria-label="휴지로 문지른 빨대를 페트병 뚜껑 위에 올리고 손가락으로 돌리는 그림">
+        <rect width="1200" height="750" fill="#f1faff"/>
+        <g id="top3">
+          <circle cx="600" cy="350" r="292" fill="none" stroke="#cfe9f9" stroke-width="64"/>
+          <path id="arc3" fill="none" stroke="#ffd666" stroke-width="64"/>
+          <circle cx="600" cy="350" r="128" fill="#dff1fb" stroke="#a5d3ee" stroke-width="7"/>
+          <circle cx="600" cy="350" r="62" fill="#4aa8e8" stroke="#2476b8" stroke-width="7" stroke-dasharray="13 7"/>
+          <g id="straw3"></g>
+          <circle cx="600" cy="350" r="7" fill="#2476b8"/>
+          <g id="pull3"></g>
+          <use id="fing3" href="#finger"/>
+          <circle id="ring3" class="ring" r="62"/>
+          <circle id="hit3" class="tapme" r="110" fill="transparent"/>
+          <!-- 옆에서 본 모습 -->
+          <g transform="translate(120 70)"><rect x="-88" y="20" width="176" height="14" rx="4" fill="#fff" stroke="#f5b400" stroke-width="5"/><rect x="-24" y="37" width="48" height="26" rx="4" fill="#4aa8e8" stroke="#2476b8" stroke-width="4"/><path d="M-20 63 V82 C-52 100 -56 112 -56 130 V250 Q-56 262 -44 262 H44 Q56 262 56 250 V130 C56 112 52 100 20 82 V63Z" fill="#eaf6ff" stroke="#8cc3e4" stroke-width="5"/></g>
+          <g class="t s" text-anchor="middle" fill="#2476b8"><text x="120" y="385">옆에서</text><text x="120" y="430">본 모습</text><text x="1085" y="80">위에서</text><text x="1085" y="125">본 모습</text></g>
+        </g>
+        <g id="rub3">
+          <rect x="170" y="345" width="860" height="50" rx="8" fill="#fff" stroke="#f5b400" stroke-width="8"/>
+          <use href="#finger" transform="translate(190 420) rotate(-20)"/>
+          <g id="dots3"></g>
+          <g id="tis3" class="tapme">
+            <path d="M-110 -100 Q-60 -124 -8 -104 Q50 -128 108 -98 Q126 -30 108 30 Q122 80 96 108 Q40 92 0 112 Q-50 94 -104 106 Q-124 40 -108 0 Q-124 -50 -110 -100Z" fill="#fff" stroke="#b7c9d6" stroke-width="6"/>
+            <path d="M-60 -70 Q-40 0 -66 74 M4 -76 Q22 0 0 80 M64 -70 Q50 0 70 74" fill="none" stroke="#dbe6ee" stroke-width="6" stroke-linecap="round"/>
+            <text class="t" y="16" text-anchor="middle" fill="#6c7a8a">휴지</text>
+            <circle id="ringT3" class="ring" r="136"/>
+          </g>
+          <text class="t" x="600" y="590" text-anchor="middle" fill="#8a6400">빨대에 모인 전기 알갱이</text>
+          <rect x="350" y="612" width="500" height="34" rx="17" fill="#fff" stroke="#ffd666" stroke-width="5"/><rect id="bar3" x="350" y="612" width="0" height="34" rx="17" fill="#ffd21f"/>
+        </g>
+      </svg>
+      <div class="cap" id="cap3" hidden></div>
+    </div>
+    <div class="side">
+      <button class="bbtn org" id="go3"></button>
+      <button class="bbtn white" id="re3">처음부터</button>
+    </div>
+  </div>
+  <div class="pills" id="cnt3"></div>
+  <div class="card" id="c3"><span class="big">흐르지 않고 물체에 머물러 있는 전기를 정전기라고 해요!</span>휴지로 문지른 빨대는 손가락 쪽으로 끌려와요!</div>
+  <div class="words" id="w3">
+    <div><b>정전기</b>흐르지 않고 물체에 머물러 있는 전기</div>
+    <div><b>스웨터</b>스웨터는 머리카락을 끌어당기고, 머리카락끼리는 서로 밀어내서 머리카락이 서요.</div>
+    <div class="d"><b>겨울</b>공기가 메마른 겨울에는 정전기가 더 잘 생겨요.</div>
+  </div>
+</section>
+
+<!-- 4. 사이펀 현상 -->
+<section class="panel" id="p4">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#strawIcon"/></svg><div class="bubble" id="b4"></div></div>
+  <div class="play">
+    <div class="stage">
+      <svg id="s4" viewBox="0 0 1200 750" role="img" aria-label="높은 A수조와 낮은 B수조를 빨대로 잇고 물을 흐르게 하는 그림">
+        <rect width="1200" height="750" fill="#f1faff"/>
+        <rect y="655" width="1200" height="95" fill="#ffeeb8"/><path d="M0 655H1200" stroke="#f0cf6b" stroke-width="6"/>
+        <rect id="st4" x="60" width="400" fill="#ffd98a" stroke="#d9a93c" stroke-width="6"/>
+        <g id="diff4"></g>
+        <rect id="wA4" x="90" width="340" fill="#6dbff0"/><rect id="wB4" x="760" width="200" fill="#6dbff0"/>
+        <g fill="none" stroke-linejoin="round">
+          <path id="t4a" stroke="#f5b400" stroke-width="48"/><path id="t4b" stroke="#fff" stroke-width="34"/>
+          <path id="t4w" stroke="#2f8fd8" stroke-width="34"/><path id="t4x" stroke="#2f8fd8" stroke-width="34"/>
+          <path id="t4f" stroke="#d4efff" stroke-width="9" stroke-linecap="round" stroke-dasharray="26 64"/>
+        </g>
+        <g id="bub4"></g>
+        <path id="cA4" fill="none" stroke="#7fb4d8" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M756 440V655H964V440" fill="none" stroke="#7fb4d8" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+        <g id="pin4"><use href="#finger" transform="translate(-13 0) rotate(-90) scale(.5)"/><use href="#finger" transform="translate(13 0) rotate(90) scale(.5)"/></g>
+        <g id="syr4">
+          <rect x="846" y="466" width="28" height="30" fill="#cfe3f0" stroke="#7a93a6" stroke-width="4"/>
+          <rect x="822" y="492" width="76" height="88" rx="8" fill="#fff" stroke="#7a93a6" stroke-width="5"/>
+          <rect id="syrW4" x="826" y="496" width="68" height="0" fill="#2f8fd8"/>
+          <g id="plg4"><rect x="828" y="496" width="64" height="16" rx="4" fill="#566b7b"/><rect x="850" y="512" width="20" height="78" fill="#9db4c4"/><rect x="812" y="586" width="96" height="20" rx="8" fill="#566b7b"/></g>
+          <path id="pa4" fill="none" stroke="#f08a00" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="M930 520 V610 M908 586 L930 612 L952 586"/>
+        </g>
+        <g class="t" text-anchor="middle"><text id="nA4" x="215" fill="#2476b8">A수조</text><text x="1042" y="650" fill="#2476b8">B수조</text></g>
+        <g id="grip4"><circle r="40" fill="#fff" stroke="#f5b400" stroke-width="7"/><path d="M0 -24 L-14 -8 H14Z M0 24 L-14 8 H14Z" fill="#b98700"/></g>
+        <g><text class="t s" x="1085" y="196" text-anchor="middle" fill="#2476b8">물의 빠르기</text><rect x="1055" y="220" width="60" height="380" rx="30" fill="#fff" stroke="#bfe4fb" stroke-width="6"/><rect id="gau4" x="1061" width="48" rx="24" fill="#3a9ae0"/></g>
+        <rect id="hitA4" class="tapme" x="20" width="400" fill="transparent"/>
+        <rect id="hitS4" class="tapme" x="740" y="440" width="240" height="240" fill="transparent"/>
+      </svg>
+      <div class="cap" id="cap4" hidden></div>
+    </div>
+    <div class="side">
+      <button class="bbtn org" id="go4"></button>
+      <button class="bbtn blue" id="air4">빨대 속에<br>공기 넣기</button>
+      <button class="bbtn white" id="re4">처음부터</button>
+    </div>
+  </div>
+  <div class="pills" id="cnt4"></div>
+  <div class="card" id="c4"><span class="big">물로 가득 찬 관을 따라 높은 곳의 물이 낮은 곳으로 계속 흐르는 현상을 사이펀 현상이라고 해요!</span>물을 계속 흐르게 하는 것은 두 수조의 물 높이 차이와 중력이에요.</div>
+  <div class="words" id="w4">
+    <div><b>사이펀 현상</b>물로 가득 찬 관을 따라 높은 곳의 물이 낮은 곳으로 계속 흐르는 현상</div>
+    <div class="d"><b>멈출 때</b>관 속에 공기가 들어가 물줄기가 끊어지면, 물은 더 흐르지 않아요.</div>
+  </div>
+</section>
+
+<!-- 5. O/X 퀴즈 -->
+<section class="panel" id="p5">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#strawIcon"/></svg><div class="bubble" id="b5">네 가지 도전을 떠올려 봐요.<br>맞으면 <b class="c">O</b>, 틀리면 <b>X</b>를 눌러요!</div></div>
+  <div class="dots" id="dots5"></div>
+  <div class="qbox" id="q5"></div>
+  <div class="ox"><button class="oxb o" id="o5" aria-label="맞아요">O</button><button class="oxb x" id="x5" aria-label="틀려요">X</button></div>
+  <div class="qfb" id="fb5" aria-live="polite"></div>
+  <div class="row"><button class="bbtn org pulse" id="nx5" hidden>다음 문제 ▶</button><button class="bbtn white" id="re5" hidden>다시 하기</button></div>
+  <div class="card" id="c5"><span class="big">다섯 문제를 모두 풀었어요!</span>공기 · 힘 · 전기 · 물 — 빨대 하나로 모두 배웠어요!</div>
+</section>
+</main>
+
+<footer>
+  <div class="brand">어게인 실험과학 수학학원</div>
+  <div class="tel">교육문의 010.2976.5774</div>
+</footer>
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rand = (a, b) => a + Math.random() * (b - a);
+const lerp = (a, b, t) => a + (b - a) * t;
+const show = (el, on) => el.style.display = on ? '' : 'none';
+const NS = 'http://www.w3.org/2000/svg';
+
+/* ---------- 소리 ---------- */
+let ac;
+const audio = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; };
+function tone(f, d = .15, type = 'sine', at = 0, v = .18, f2) {
+  try {
+    const a = audio(), t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+const sfx = {
+  pop: () => { tone(520, .09, 'triangle'); tone(780, .1, 'triangle', .06); },
+  good: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .25, 'triangle', i * .09)),
+  win: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, .3, 'triangle', i * .1)),
+  bad: () => { tone(300, .18, 'triangle', 0, .12); tone(220, .28, 'triangle', .15, .12); },
+};
+
+/* ---------- 반짝이 · 꽃가루 ---------- */
+const cv = $('#fx'), cx = cv.getContext('2d');
+let parts = [], running = false;
+const COLORS = ['#ffc933', '#3a9ae0', '#ffe58a', '#6dbff0', '#ffffff', '#bfe4fb'];
+function resizeFx() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+addEventListener('resize', resizeFx); resizeFx();
+function sparkle(x, y, n = 22) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.28, sp = rand(3, 8);
+    parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2, r: 0, vr: .2, s: rand(7, 12), c: COLORS[i % 4], life: 50, star: true });
+  }
+  kick();
+}
+function confetti() {
+  for (let i = 0; i < 140; i++) parts.push({ x: rand(0, innerWidth), y: rand(-200, -10), vx: rand(-1.5, 1.5), vy: rand(1, 4), r: rand(0, 6), vr: rand(-.2, .2), s: rand(6, 11), c: COLORS[i % 6], life: 200, star: false });
+  kick();
+}
+function kick() { if (!running) { running = true; requestAnimationFrame(fxLoop); } }
+function fxLoop() {
+  const k = devicePixelRatio; cx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life-- > 0 && p.y < innerHeight + 40);
+  for (const p of parts) {
+    p.vy += p.star ? .14 : .03; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    cx.save(); cx.translate(p.x * k, p.y * k); cx.rotate(p.r); cx.globalAlpha = Math.min(1, p.life / 20); cx.fillStyle = p.c;
+    if (p.star) { cx.beginPath(); for (let i = 0; i < 10; i++) { const rr = (i % 2 ? p.s / 2.4 : p.s) * k, a = i * Math.PI / 5; cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } cx.fill(); }
+    else { cx.fillRect(-p.s * k / 2, -p.s * k / 4, p.s * k, p.s * k / 2); }
+    cx.restore();
+  }
+  if (parts.length) requestAnimationFrame(fxLoop); else { running = false; cx.clearRect(0, 0, cv.width, cv.height); }
+}
+// 보상: 빨대와 물방울이 둥실둥실 날아오름
+const FLY = i => i % 3 === 2
+  ? `<svg viewBox="-60 -60 120 120"><use href="#dropIcon"/></svg>`
+  : `<svg viewBox="-60 -60 120 120"><use href="#strawIcon"/></svg>`;
+function celebrate() {
+  sfx.win(); confetti();
+  for (let i = 0; i < 8; i++) {
+    const b = document.createElement('div'); b.className = 'fly';
+    b.style.left = rand(4, 88) + 'vw';
+    b.style.animationDuration = rand(3.2, 5) + 's'; b.style.animationDelay = rand(0, 1.2) + 's';
+    b.innerHTML = FLY(i);
+    b.addEventListener('animationend', e => e.target === b && b.remove()); document.body.appendChild(b);
+  }
+}
+
+/* ---------- 공통 ---------- */
+function coach(id, html) { const el = $(id); el.classList.remove('new'); void el.offsetWidth; el.classList.add('new'); el.innerHTML = html.replace(/<br>/g, ' <br>'); }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2000); }
+function showCard(id) { const c = $(id); c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); setTimeout(() => c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 300); }
+function setCap(el, t, cls) { el.hidden = !t; el.textContent = t; el.className = 'cap' + (cls ? ' ' + cls : ''); }
+const tabs = $$('.tab'), panels = $$('.panel');
+function finish(i, card) { showCard(card); if (!tabs[i].classList.contains('done')) { tabs[i].classList.add('done'); celebrate(); } else sfx.good(); }
+function openTab(i) {
+  tabs.forEach((x, j) => x.classList.toggle('on', j === i));
+  panels.forEach((p, j) => p.classList.toggle('on', j === i));
+}
+tabs.forEach((t, i) => t.onclick = () => { openTab(i); sfx.pop(); });
+// 주소 끝에 #1~#5 를 붙이면 그 탭이 바로 열림
+{ const h = +location.hash.slice(1); if (h >= 1 && h <= 5) openTab(h - 1); }
+$('#share').onclick = async () => {
+  const url = location.href;
+  if (navigator.share) { try { await navigator.share({ title: '빨대 하나로 네 가지 도전!', text: '어게인 실험과학 수학학원 · 대기압 · 힘의 집중 · 정전기 · 사이펀 현상', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast('주소가 복사됐어요');
+};
+const loops = [];
+const loop = (i, fn) => loops.push([i, fn]);
+let lastT = performance.now();
+requestAnimationFrame(function frame(now) {
+  const dt = Math.min(40, now - lastT); lastT = now;
+  for (const [i, fn] of loops) if (panels[i].classList.contains('on')) fn(dt, now);
+  requestAnimationFrame(frame);
+});
+function tween(ms, fn, done) {
+  const t0 = performance.now();
+  requestAnimationFrame(function f(now) { const q = Math.min(1, (now - t0) / ms); fn(1 - Math.pow(1 - q, 3)); if (q < 1) requestAnimationFrame(f); else done && done(); });
+}
+const dist = (a, b, c, d) => Math.hypot(a - c, b - d);
+// 끌기: 누른 채 움직이기 (pointer 이벤트)
+function dragOn(svg, el, h) {
+  el.addEventListener('pointerdown', e => {
+    if (h.can && !h.can()) return;
+    e.preventDefault(); audio();
+    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+    const M = svg.getScreenCTM().inverse(), pt = ev => new DOMPoint(ev.clientX, ev.clientY).matrixTransform(M); // 끄는 동안 화면이 밀려도 튀지 않게 처음 자리로 셈
+    const mv = ev => h.move(pt(ev), ev);
+    const up = ev => { svg.removeEventListener('pointermove', mv); svg.removeEventListener('pointerup', up); svg.removeEventListener('pointercancel', up); h.end && h.end(pt(ev), ev); };
+    svg.addEventListener('pointermove', mv); svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+    h.start && h.start(pt(e), e);
+  });
+}
+
+/* ---------- 이 앱에서 함께 쓰는 것 ---------- */
+const attr = (el, o) => { for (const k in o) el.setAttribute(k, o[k]); };
+const AIR = '#f08a00';
+// 화살표 : (x,y)에서 시작해 ang(도) 방향으로 len만큼
+function arrow(x, y, ang, len, w = 18, c = AIR) {
+  const h = w * 1.5, n = len - h;
+  return `<path transform="translate(${x} ${y}) rotate(${ang})" d="M0 ${-w / 2} H${n} V${-w * 1.15} L${len} 0 L${n} ${w * 1.15} V${w / 2} H0Z" fill="${c}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`;
+}
+// 같은 말은 다시 띄우지 않는 도움말
+function sayer(id) { let last; return h => { if (h !== last) { last = h; coach(id, h); } }; }
+function pills(id, names) {
+  const box = $(id), done = new Set();
+  const draw = () => box.innerHTML = names.map((n, i) => `<span class="${done.has(i) ? 'ok' : ''}">${done.has(i) ? '✔ ' : ''}${n}</span>`).join('');
+  draw();
+  return { has: i => done.has(i), all: () => done.size === names.length, reset() { done.clear(); draw(); },
+    add(i) { if (done.has(i)) return false; done.add(i); draw(); sfx.good(); return true; } };
+}
+function picker(id, fn) { const bs = [...$(id).children]; bs.forEach(b => b.onclick = () => { sfx.pop(); fn(b.dataset.k); }); return k => bs.forEach(b => { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-pressed', b.dataset.k === k); }); }
+const hideEnd = i => ['#c' + i, '#w' + i, '#cmp' + i].forEach(s => $(s) && $(s).classList.remove('on'));
+const COV = '윗구멍 막기', UNC = '손가락 떼기';
+
+/* =========== 1. 대기압 =========== */
+(() => {
+  const svg = $('#s1'), cap = $('#cap1'), btn = $('#cov1'), say = sayer('#b1'), P = pills('#cnt1', ['막지 않고 들기', '가는 빨대로 옮기기', '굵은 빨대로 옮기기']);
+  const RIM = 400, BOT = 650, CUP = { A: [130, 450], B: [750, 1070] }, W = { thin: 26, fat: 54 }, K = { thin: .06, fat: .19 };
+  let x, y, h, cov, kind, V, load, dip, got, spill, flash, ended;
+  const mark = picker('#pick1', k => { if (k === kind) return; kind = k; home(); });
+  const cupAt = px => Object.keys(CUP).find(k => px > CUP[k][0] && px < CUP[k][1]);
+  function home() { if (h && cupAt(x)) V[cupAt(x)] += h * K[kind]; x = 600; y = 350; h = 0; cov = load = dip = false; got = flash = 0; mark(kind); label(); guide(); }
+  function label() { btn.textContent = cov ? UNC : COV; btn.setAttribute('aria-pressed', cov); }
+  function guide() {
+    const c = cupAt(x), wet = c && y > BOT - V[c] + 5, air = !wet;
+    if (ended) return;
+    if (air && cov && h > 30) return say(c === 'B' ? `B컵 위에 왔어요. 이제 <b>${UNC}</b>를 눌러요!` : '물이 떨어지지 않아요! 막은 채로 <b class="c">B컵</b> 위로 옮겨요.');
+    if (wet && c === 'A' && h > 60) {
+      if (cov) return say('윗구멍을 막았어요. 빨대를 끌어 <b class="c">위로</b> 들어 봐요.');
+      return say(P.has(0) ? `빨대 속에 물이 들어왔어요. <b>${COV}</b>를 눌러요!` : '빨대 속에 물이 들어왔어요.<br>윗구멍을 막지 않고 그대로 <b class="c">위로</b> 들어 봐요.');
+    }
+    if (cov && h < 5) return say(`윗구멍이 막혀 있어요. <b>${UNC}</b>를 누르고 물에 넣어요.`);
+    if (!P.has(0)) return say('빨대를 손으로 끌어 <b class="c">A컵</b> 물속 깊이 넣어요.');
+    if (!P.has(1)) return say(kind === 'thin' ? `막지 않으면 물이 바로 떨어져요.<br>A컵에 다시 넣고 이번에는 <b>${COV}</b>를 눌러요.` : '<b>가는 빨대</b>를 골라 물을 옮겨 봐요.');
+    if (!P.has(2)) return say(kind === 'fat' ? `굵은 빨대도 A컵에 깊이 넣고 <b>${COV}</b>를 눌러요.` : '물을 옮겼어요! 이번에는 <b>굵은 빨대</b>를 골라 똑같이 옮겨 봐요.');
+  }
+  btn.onclick = () => { audio(); cov = !cov; sfx.pop(); label(); if (!cov && h > 10) flash = 1500; guide(); };
+  let ox, oy;
+  dragOn(svg, $('#hit1'), {
+    start: p => { ox = p.x - x; oy = p.y - y; show($('#ring1'), false); },
+    move: p => {
+      const nx = clamp(p.x - ox, 60, 1140), ny = clamp(p.y - oy, 350, BOT - 10), m = W[kind] / 2 + 12, inC = y > RIM - 10 && cupAt(x);
+      if (ny <= RIM - 10) { x = nx; y = ny; }
+      else if (inC) { x = clamp(nx, CUP[inC][0] + m, CUP[inC][1] - m); y = ny; }
+      else { const c = cupAt(nx); x = nx; if (c && nx > CUP[c][0] + m && nx < CUP[c][1] - m) y = ny; else y = RIM - 10; }
+    }
+  });
+  function poured(d) {
+    got += d;
+    if (load && got > 30) { load = false; P.add(kind === 'thin' ? 1 : 2); if (P.all() && !ended) { ended = true; setTimeout(() => { finish(0, '#c1'); $('#w1').classList.add('on'); $('#cmp1').classList.add('on'); say('윗구멍을 막으면 <b>공기가 아래에서</b> 물을 받쳐 줘요.<br>손가락을 떼면 위에서도 공기가 눌러요. 그래서 물이 제 무게로 떨어져요.'); }, 1300); } }
+  }
+  loop(0, dt => {
+    const c = cupAt(x), lv = c ? BOT - V[c] : BOT, wet = c && y > lv; let falling = false;
+    if (wet) {
+      if (!cov) { const d = clamp(y - lv - h, -.2 * dt, .35 * dt); h += d; V[c] -= d * K[kind]; if (c === 'B' && d < 0) poured(-d); if (c === 'A' && h > 60) dip = true; }
+      flash = 0;
+    } else if (h > 0) {
+      if (cov) { load = load || h > 40; got = 0; dip = false; }
+      else {
+        const d = Math.min(h, .17 * dt); h -= d; falling = true; flash = Math.max(flash, 700);
+        if (c) V[c] += d * K[kind]; else spill = Math.min(90, spill + d * .4);
+        if (c === 'B') poured(d);
+      }
+    }
+    if (!wet && !cov && dip && h <= 0) { dip = false; P.add(0); }
+    flash = Math.max(0, flash - dt);
+    // 그리기
+    const w = W[kind], T = `translate(${x} ${y})`;
+    ['#straw1', '#hold1', '#hit1'].forEach(s => $(s).setAttribute('transform', T));
+    attr($('#sBack1'), { x: -w / 2, width: w }); attr($('#sLine1'), { x: -w / 2, width: w }); attr($('#sWat1'), { x: -w / 2 + 3, width: w - 6, y: -h, height: h });
+    attr($('#wA1'), { y: BOT - V.A, height: V.A }); attr($('#wB1'), { y: BOT - V.B, height: V.B });
+    attr($('#fall1'), { x: x - w * .3, width: w * .6, y, height: falling ? Math.max(0, lv - y) : 0 });
+    attr($('#pud1'), { rx: spill });
+    show($('#fing1'), cov);
+    let a = '';
+    const bob = 5 * Math.sin(performance.now() / 160);
+    if (!wet && (h > 10 || flash > 0)) {
+      for (const dx of [-34, 0, 34]) a += arrow(x + dx, y + 92 + bob, -90, 72, 17);
+      if (!cov) for (const dx of [-34, 0, 34]) a += arrow(x + dx, y - 344 - bob, 90, 72, 17);
+      a += `<text class="t" x="${x + (x > 900 ? -66 : 66)}" y="${y + 70}" text-anchor="${x > 900 ? 'end' : 'start'}" fill="#b35f00">공기</text>`;
+      if (!cov) a += `<text class="t" x="${x + (x > 900 ? -66 : 66)}" y="${y - 290}" text-anchor="${x > 900 ? 'end' : 'start'}" fill="#b35f00">공기</text>`;
+      setCap(cap, cov ? '아래쪽에서는 공기가 물을 위로 눌러 받쳐 줘요.' : '위에서도 공기가 눌러요. 그래서 물이 제 무게로 떨어져요.', cov ? 'cold' : '');
+    } else setCap(cap, '');
+    $('#air1').innerHTML = a; guide();
+  });
+  $('#re1').onclick = () => { sfx.pop(); reset(); };
+  function reset() { V = { A: 180, B: 0 }; spill = 0; kind = 'thin'; h = 0; ended = false; P.reset(); hideEnd(1); show($('#ring1'), true); home(); }
+  reset();
+})();
+
+/* =========== 2. 힘의 집중 =========== */
+(() => {
+  const svg = $('#s2'), cap = $('#cap2'), btn = $('#cov2'), say = sayer('#b2'), hit = $('#hit2'), ring = $('#ring2');
+  const P = pills('#cnt2', ['손가락', '압정', '막지 않은 빨대', '막은 빨대']);
+  const WALL = 800, TOP = 410, L = 270, MAXD = { finger: 320, tack: 275 };
+  let tool, cov, d, ended;
+  const mark = picker('#pick2', k => { tool = k; cov = false; ready(); });
+  function ready() {
+    d = 0; mark(tool); btn.hidden = tool !== 'straw'; btn.textContent = cov ? UNC : COV; btn.setAttribute('aria-pressed', cov); setCap(cap, ''); show(ring, true);
+    if (!ended) say(tool === 'finger' ? '손가락을 끌어 <b class="c">게시판</b>을 꾹 눌러 봐요.' : tool === 'tack' ? '같은 힘으로 압정을 끌어 <b class="c">게시판</b>에 꾹 눌러 봐요.'
+      : cov ? '윗구멍을 막았어요. 빨대를 아래로 끌어 <b class="c">감자</b>에 꽂아 봐요.' : '윗구멍을 막지 않은 빨대예요.<br>아래로 끌어 <b class="c">감자</b>에 꽂아 봐요.');
+    draw();
+  }
+  btn.onclick = () => { sfx.pop(); cov = !cov; ready(); };
+  function done(i) {
+    if (!P.add(i) || ended) return;
+    if (P.all()) { ended = true; say('빨대 끝 <b>좁은 곳</b>에 힘이 모여 감자를 뚫어요.<br>갇힌 공기는 빨대가 덜 휘게 안쪽에서 밀어 줘요.'); setTimeout(() => { finish(1, '#c2'); $('#w2').classList.add('on'); }, 900); return; }
+    const next = [0, 1, 2, 3].find(j => !P.has(j));
+    const then = ['이번에는 <b>손가락</b>을 골라 봐요.', '이번에는 <b>압정</b>을 골라 봐요.', '이번에는 <b>막지 않은 빨대</b>를 꽂아 봐요.', `이번에는 <b>${COV}</b>를 누르고 꽂아 봐요.`][next];
+    say(['게시판에 구멍이 나지 않아요. 누르는 힘이 넓은 곳에 퍼졌어요.', '게시판에 쏙 들어가요. 누르는 힘이 뾰족한 끝, 아주 좁은 곳에 모였어요.', '빨대가 휘어서 깊이 들어가지 못했어요.', '빨대가 덜 휘고 더 깊이 들어갔어요.'][i] + '<br>' + (next === 2 && tool !== 'straw' ? '이번에는 <b>빨대</b>를 골라 봐요.' : then));
+  }
+  function draw() {
+    const st = tool === 'straw'; show($('#wall2'), !st); show($('#pot2'), st);
+    if (!st) {
+      const fin = tool === 'finger', tip = (fin ? 480 : 640) + d, back = fin ? tip : tip - 152, y = 375, push = arrow(back - 350, y, 0, 136, 44);
+      let t = `<use href="#finger" transform="translate(${back} ${y}) rotate(-90)"/>${push}<text class="t" x="${back - 282}" y="${y - 74}" text-anchor="middle" fill="#b35f00">누르는 힘</text>`, f = '';
+      if (!fin) t += `<path d="M${tip - 130} ${y - 8} L${tip - 14} ${y - 6} L${tip} ${y} L${tip - 14} ${y + 6} L${tip - 130} ${y + 8}Z" fill="#8fa3b3" stroke="#5d7384" stroke-width="4"/><path d="M${tip - 152} ${y - 58} h14 l14 34 v48 l-14 34 h-14Z" fill="#3a9ae0" stroke="#2476b8" stroke-width="6" stroke-linejoin="round"/>`;
+      if (fin && tip >= WALL) {
+        f = `<path d="M${WALL + 4} ${y - 34} V${y + 34}" stroke="${AIR}" stroke-width="10"/>`;
+        for (let i = -3; i <= 3; i++) f += arrow(WALL + 16, y + i * 22, i * 20, 120, 12);
+        f += `<text class="t" x="965" y="620" text-anchor="middle" fill="#b35f00">넓게 퍼져요</text>`;
+      }
+      if (!fin && tip > WALL + 4) f = `<path d="M${WALL + 6} ${y - 150} L${tip + 4} ${y - 14} M${WALL + 6} ${y + 150} L${tip + 4} ${y + 14}" stroke="${AIR}" stroke-width="9" stroke-dasharray="18 14" stroke-linecap="round"/>` + arrow(tip + 12, y, 0, 130, 40) + `<text class="t" x="965" y="620" text-anchor="middle" fill="#b35f00">좁은 곳에 모여요</text>`;
+      $('#tool2').innerHTML = t; $('#fx2').innerHTML = f;
+      const bx = { x: back - 210, y: y - 110, width: tip - back + 250, height: 220 }; attr(hit, bx); attr(ring, { x: back - 206, y: y - 72, width: tip - back + 220, height: 144 });
+      return;
+    }
+    // 빨대 : 두 토막의 길이는 그대로, 남는 길이만큼 옆으로 휜다
+    const x = 600, t0 = 50 + d, sink = cov ? Math.min(Math.max(0, 320 + d - TOP), 190) : clamp(320 + d - TOP, 0, 42), tip = d < TOP - 320 ? 320 + d : TOP + sink;
+    const span = tip - t0, bend = Math.sqrt(Math.max(0, (L / 2) ** 2 - (span / 2) ** 2)), mx = x + bend, my = (t0 + tip) / 2, path = `M${x} ${t0} L${mx} ${my} L${x} ${tip}`;
+    let s = `<g fill="none" stroke-linejoin="${bend > 20 ? 'bevel' : 'round'}"><path d="${path}" stroke="#f5b400" stroke-width="58"/><path d="${path}" stroke="#fff" stroke-width="44"/>`;
+    if (sink > 0) s += `<path d="M${x} ${tip - sink * .3 - 4} V${tip}" stroke="#ecc873" stroke-width="44"/>`;
+    s += '</g>';
+    if (cov) { // 갇힌 공기
+      const bot = tip - sink * .3 - 22, n = 9;
+      for (let i = 0; i < n; i++) s += `<circle cx="${x + (i % 2 ? 10 : -10)}" cy="${lerp(t0 + 24, bot, i / (n - 1))}" r="7" fill="#6dbff0"/>`;
+      if (sink > 20) for (const q of [.2, .5, .8]) { const yy = lerp(t0 + 14, Math.min(bot, TOP - 12), q); s += arrow(x + 22, yy, 0, 70, 14, '#2f8fd8') + arrow(x - 22, yy, 180, 70, 14, '#2f8fd8'); }
+      if (sink > 20) s += `<text class="t" x="${x + 112}" y="${(t0 + TOP) / 2 + 14}" fill="#2476b8">갇힌 공기</text>`;
+      s += `<use href="#finger" transform="translate(${x - 18} ${t0 - 4}) rotate(78)"/>`;
+    }
+    if (sink > 4) s += arrow(x - 60, tip - 42, 35, 56, 13) + arrow(x + 60, tip - 42, 145, 56, 13);
+    if (bend < 20) s += `<path d="M${x - 29} ${t0} h58 M${x - 29} ${tip} h58" stroke="#f5b400" stroke-width="7" stroke-linecap="round"/>`;
+    s += arrow(430, t0 + 10, 90, 130, 44) + `<text class="t" x="368" y="${t0 + 88}" text-anchor="end" fill="#b35f00">누르는 힘</text>`;
+    $('#straw2').innerHTML = s;
+    attr(hit, { x: 440, y: t0 - 40, width: 320, height: L + 60 }); attr(ring, { x: 535, y: t0 - 18, width: 130, height: L + 36 });
+  }
+  let from;
+  dragOn(svg, hit, {
+    start: p => { from = (tool === 'straw' ? p.y : p.x) - d; show(ring, false); },
+    move: p => {
+      const v = (tool === 'straw' ? p.y : p.x) - from, max = tool === 'straw' ? (cov ? 280 : 165) : MAXD[tool]; d = clamp(v, 0, max); draw();
+      if (d < max) return;
+      if (tool === 'finger') { setCap(cap, '힘이 넓은 곳에 퍼지면 구멍이 나지 않아요.'); done(0); }
+      else if (tool === 'tack') { setCap(cap, '누르는 힘이 좁은 곳에 모이면 게시판에 쏙 들어가요.'); done(1); }
+      else if (!cov) { setCap(cap, '막지 않은 빨대 : 많이 휘고 얕게 들어가요.'); done(2); }
+      else { setCap(cap, '막은 빨대 : 덜 휘고 더 깊이 들어가요.', 'cold'); done(3); }
+    }
+  });
+  $('#re2').onclick = () => { sfx.pop(); reset(); };
+  function reset() { ended = false; P.reset(); hideEnd(2); tool = 'finger'; cov = false; ready(); }
+  reset();
+})();
+
+/* =========== 3. 정전기 =========== */
+(() => {
+  const svg = $('#s3'), cap = $('#cap3'), go = $('#go3'), say = sayer('#b3'), P = pills('#cnt3', ['문지르기 전', '휴지로 문지르기', '한 바퀴 돌리기']);
+  const CX = 600, CY = 350, N = 16, HALF = 215, wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+  const SPOT = [...Array(N)].map((_, i) => [i / (N - 1), i % 2 ? 1 : -1]);
+  let mode, a, w, tot, q, fa, fr, tx, hold, near, shown, ended;
+  function setMode(m) {
+    mode = m; show($('#top3'), m === 'top'); show($('#rub3'), m === 'rub'); setCap(cap, ''); hold = false;
+    if (m === 'top') { a = 0; w = tot = 0; fa = .9; fr = 300; show($('#ring3'), true); } else { tx = 800; show($('#ringT3'), true); }
+    btn();
+  }
+  function btn() {
+    go.textContent = mode === 'rub' ? '뚜껑 위에 올리기' : '휴지로 문지르기';
+    go.hidden = mode === 'rub' ? q < 1 : !P.has(0) || q >= 1; go.classList.toggle('pulse', !go.hidden);
+  }
+  go.onclick = () => {
+    audio(); sfx.pop();
+    if (mode === 'top') { setMode('rub'); say('휴지를 왼쪽, 오른쪽으로 끌어 빨대를 <b>여러 번</b> 문질러요.'); }
+    else { setMode('top'); say('문지른 끝에 <b class="c">손가락</b>을 가까이 해요.<br>닿지 않게 둥글게 움직여 빨대를 한 바퀴 돌려요!'); }
+  };
+  const setF = p => { fa = Math.atan2(p.y - CY, p.x - CX); fr = clamp(dist(p.x, p.y, CX, CY), 285, 312); };
+  dragOn(svg, $('#hit3'), { start: p => { hold = true; show($('#ring3'), false); setF(p); }, move: setF, end: () => hold = false });
+  let off, last;
+  dragOn(svg, $('#tis3'), {
+    start: p => { off = p.x - tx; last = tx; show($('#ringT3'), false); },
+    move: p => {
+      tx = clamp(p.x - off, 640, 940); const m = Math.abs(tx - last); last = tx;
+      if (q >= 1 || !m) return;
+      q = Math.min(1, q + m / 2600); if (Math.random() < .3) tone(rand(700, 1000), .05, 'triangle', 0, .04);
+      if (q >= 1) { P.add(1); btn(); say('아주 작은 전기 알갱이가 빨대로 옮겨 가 머물러요.<br><b>뚜껑 위에 올리기</b>를 눌러요!'); }
+    }
+  });
+  loop(2, dt => {
+    if (mode === 'rub') {
+      $('#tis3').setAttribute('transform', `translate(${tx} 370)`); $('#bar3').setAttribute('width', 500 * q);
+      const n = Math.round(q * N);
+      if (n !== shown) { shown = n; $('#dots3').innerHTML = SPOT.slice(0, n).map(([u, s], i) => `<use href="#eDot" class="${i === n - 1 ? 'in' : ''}" x="${640 + u * 360}" y="${370 + s * 9}"/>`).join(''); }
+      return;
+    }
+    const df = wrap(fa - a);
+    if (q >= 1) {
+      const pull = Math.abs(df) < 1.9 ? df : 0;
+      w += pull * 2.2e-5 * dt; w *= Math.exp(-dt / 240); a += w * dt; if (!ended) tot += w * dt;
+      setCap(cap, !hold && Math.abs(tot) < .05 ? '' : pull ? '문지른 빨대는 손가락 쪽으로 끌려와요.' : '문지른 끝에 손가락을 가까이 해요.', pull ? 'cold' : '');
+      if (Math.abs(tot) >= 6.283 && !ended) { ended = true; P.add(2); say('한 바퀴 돌렸어요!<br>손을 대지 않았는데 빨대가 <b>손가락 쪽</b>으로 끌려왔어요.'); finish(2, '#c3'); $('#w3').classList.add('on'); }
+    } else if (hold && Math.min(Math.abs(df), Math.PI - Math.abs(df)) < .4) {
+      near += dt; setCap(cap, '빨대가 움직이지 않아요.');
+      if (near > 700 && P.add(0)) { btn(); say('문지르기 전에는 빨대가 움직이지 않아요.<br>이번에는 <b>휴지로 문지르기</b>를 눌러요.'); }
+    }
+    const dots = q >= 1 ? SPOT.map(([u, s]) => `<use href="#eDot" transform="translate(${80 + u * 120} ${s * 6}) scale(.62)"/>`).join('') : '';
+    $('#straw3').innerHTML = `<g transform="translate(${CX} ${CY}) rotate(${a * 57.2958})"><rect x="${-HALF}" y="-17" width="${HALF * 2}" height="34" rx="6" fill="#fff" fill-opacity=".92" stroke="#f5b400" stroke-width="7"/>${dots}</g>`;
+    const fx = CX + fr * Math.cos(fa), fy = CY + fr * Math.sin(fa);
+    $('#fing3').setAttribute('transform', `translate(${CX + (fr - 34) * Math.cos(fa)} ${CY + (fr - 34) * Math.sin(fa)}) rotate(${fa * 57.2958 + 90}) scale(.8)`);
+    ['#ring3', '#hit3'].forEach(s => attr($(s), { cx: fx, cy: fy }));
+    // 끌려오는 쪽 화살표
+    const on = q >= 1 && Math.abs(df) > .3 && Math.abs(df) < 1.9, s = Math.sign(df);
+    $('#pull3').innerHTML = on ? arrow(CX + 170 * Math.cos(a) - s * 30 * Math.sin(a), CY + 170 * Math.sin(a) + s * 30 * Math.cos(a), a * 57.2958 + s * 90, 64, 18, '#f08a00') : '';
+    const t = clamp(tot, -6.28, 6.28), R = 292;
+    $('#arc3').setAttribute('d', Math.abs(t) < .02 ? '' : `M${CX + R} ${CY} A${R} ${R} 0 ${Math.abs(t) > Math.PI ? 1 : 0} ${t > 0 ? 1 : 0} ${CX + R * Math.cos(t)} ${CY + R * Math.sin(t)}`);
+  });
+  $('#re3').onclick = () => { sfx.pop(); reset(); };
+  function reset() { ended = false; q = near = 0; shown = -1; P.reset(); hideEnd(3); setMode('top'); say('뚜껑 위에 빨대를 올렸어요.<br><b class="c">손가락</b>을 빨대 끝에 닿지 않게 가까이 끌어 봐요.'); }
+  reset();
+})();
+
+/* =========== 4. 사이펀 현상 =========== */
+(() => {
+  const svg = $('#s4'), cap = $('#cap4'), go = $('#go4'), air = $('#air4'), say = sayer('#b4');
+  const P = pills('#cnt4', ['반만 채우기', '가득 채우기', 'A수조 올리기', '물 높이 같아지기', '공기 넣기']);
+  const FULL = '주사기에 물이 들어왔어요!<br>주사기 바로 앞 <b>빨대를 눌러 막아요.</b>';
+  const BOT = 655, HA = 175, IX = 370, OX = 860, OUT = BOT - 14, RATIO = 340 / 200;
+  // mode : fill(주사기) · back(되돌아감) · pinch(눌러 막음) · out(주사기 뺌) · low(내리는 중) · ready(내림) · flow · cut(끊어짐)
+  let mode, s, va, vb, f, oy, pos, cut, off, lift, still, ended, run = 0;
+  const yA = () => BOT - s - va, yB = () => BOT - vb;
+  const geo = () => { const ib = BOT - s - 12, top = BOT - s - HA - 60; return { ib, top, R: ib - top, H: OX - IX, G: oy - top, len: ib - top + OX - IX + oy - top }; };
+  function buttons() {
+    go.textContent = { cut: '주사기로 다시 채우기', pinch: '주사기 빼기', out: '빨대 끝 내리기', ready: '누른 손 떼기' }[mode] || (f < 1 ? '주사기 빼고 손 떼기' : '빨대 눌러 막기');
+    go.hidden = ['back', 'low', 'flow'].includes(mode); go.disabled = mode === 'fill' && f < .15;
+    air.hidden = !(mode === 'flow' && P.has(2) && P.has(3));
+  }
+  function guide() {
+    if (ended) return;
+    if (mode === 'fill') return say(!P.has(0) ? (f < .15 ? '주사기 손잡이를 아래로 끌어 <b>반만</b> 당겨 봐요.' : f < 1 ? '빨대 속에 아직 공기가 있어요.<br><b>주사기 빼고 손 떼기</b>를 눌러요.' : FULL)
+      : f < 1 ? '이번에는 주사기를 <b>끝까지</b> 당겨 빨대 속을 물로 가득 채워요.' : FULL);
+    if (mode === 'flow') {
+      if (!P.has(2)) return say(still ? '두 물 높이가 같아져서 멈췄어요.<br><b class="c">A수조</b>를 위로 끌어 올려 봐요.' : '손을 떼도 물이 계속 흘러요!<br><b class="c">A수조</b>를 위로 끌어 올려 봐요.');
+      if (!P.has(3)) return say('높이 차이가 클수록 물이 <b>빨리</b> 흘러요.<br>그대로 두고, 두 물 높이가 같아질 때까지 봐요.');
+      return say(still ? '두 물 높이가 같으면 물이 흐르지 않아요.<br><b class="c">A수조</b>를 위나 아래로 움직이면 다시 흘러요.' : '물이 흐르고 있어요. 이제 <b>빨대 속에 공기 넣기</b>를 눌러 봐요.');
+    }
+  }
+  function fill() { mode = 'fill'; f = 0; oy = 470; va = 130; vb = 0; s = 60; cut = null; still = false; lift = null; run++; buttons(); guide(); }
+  function check() { if (P.all() && !ended) { ended = true; air.hidden = true; say('관 속 물은 한 줄로 이어져 있어요.<br>B수조 쪽 관의 물이 아래로 내려가면, 이어진 물이 <b>뒤따라와요.</b>'); finish(3, '#c4'); $('#w4').classList.add('on'); } }
+  go.onclick = () => {
+    audio(); sfx.pop(); const id = run;
+    if (mode === 'cut') return fill();
+    if (f < 1) {
+      mode = 'back'; buttons(); const p0 = pos; say('빨대 속에 공기가 남아 있으면 물이 흐르지 않아요.'); setCap(cap, '물이 A수조로 되돌아갔어요.');
+      tween(1100, e => { if (id === run) pos = lerp(p0, va - 12, e); }, () => setTimeout(() => { if (id !== run) return; P.add(0); fill(); check(); }, 1200));
+    } else if (mode === 'fill') { mode = 'pinch'; buttons(); setCap(cap, ''); say('빨대를 눌러 막았어요. 누른 채로 <b>주사기를 빼요.</b>'); }
+    else if (mode === 'pinch') { mode = 'out'; buttons(); say('빨대 끝을 <b class="c">B수조</b> 안쪽 아래로 내려요.'); }
+    else if (mode === 'out') { mode = 'low'; buttons(); tween(900, e => { if (id === run) oy = lerp(470, OUT, e); }, () => { if (id !== run) return; mode = 'ready'; buttons(); say('이제 <b>누른 손을 떼고</b>, 물이 계속 흐르는지 봐요.'); }); }
+    else { mode = 'flow'; lift = s; P.add(1); buttons(); guide(); }
+  };
+  air.onclick = () => {
+    audio(); if (mode !== 'flow') return;
+    if (still) { sfx.bad(); say('지금은 물이 멈춰 있어요. <b class="c">A수조</b>를 움직여 물이 흐를 때 눌러 봐요.'); return; }
+    sfx.bad(); mode = 'cut'; const id = ++run, g = geo(); buttons();
+    const p1 = g.R + g.H * .35, q1 = g.R + g.H * .65; pos = p1; cut = q1;
+    say('관 속에 공기가 들어가 물줄기가 <b>끊어지면</b>, 물은 더 흐르지 않아요.'); setCap(cap, '물줄기가 끊어져서 멈췄어요.');
+    setTimeout(() => id === run && tween(1200, e => { if (id === run) { pos = lerp(p1, va - 12, e); cut = lerp(q1, geo().len - Math.max(0, vb - 14), e); } }, () => { if (id === run) { P.add(4); check(); } }), 700);
+  };
+  let o;
+  dragOn(svg, $('#hitS4'), { can: () => mode === 'fill', start: p => o = p.y - f * 110, move: p => { const n = clamp((p.y - o) / 110, 0, 1), v = n > .93 ? 1 : n; if (v === 1 && f < 1) sfx.good(); f = v; buttons(); guide(); } });
+  dragOn(svg, $('#hitA4'), {
+    can: () => mode === 'fill' || mode === 'flow', start: p => o = p.y + s,
+    move: p => { s = clamp(o - p.y, 0, 150); if (mode === 'flow') { lift = Math.min(lift, s); if (s - lift > 40) P.add(2), buttons(), check(); } }
+  });
+  loop(3, dt => {
+    let rate = 0;
+    if (mode === 'flow') {
+      const df = Math.min(yB(), OUT) - yA(); // + 이면 A가 높다
+      if (Math.abs(df) < 2.5) { if (!still) { still = true; P.add(3); buttons(); check(); } }
+      else if (still ? Math.abs(df) > 6 : true) { still = false; rate = df; const d = df * dt / 14000; va -= d; vb += d * RATIO; }
+      setCap(cap, still ? '두 물 높이가 같아져서 멈췄어요.' : Math.abs(rate) > 150 ? '높이 차이가 커요. 물이 빨리 흘러요!' : Math.abs(rate) > 60 ? '높은 곳의 물이 낮은 곳으로 흘러요.' : '높이 차이가 작아요. 물이 천천히 흘러요.', still ? '' : 'cold');
+      guide();
+    } else if (mode === 'fill') setCap(cap, f >= 1 ? '빨대 속이 물로 가득 찼어요.' : f > .15 ? '빨대 속에 아직 공기가 있어요.' : '');
+    const g = geo(), D = `M${IX} ${g.ib} V${g.top} H${OX} V${oy}`, p0 = va - 12;
+    if (mode === 'fill') pos = f >= 1 ? g.len : lerp(p0, g.R + g.H * .85, f);
+    if (!['fill', 'back', 'cut'].includes(mode)) pos = g.len;
+    if (mode === 'cut' && !P.has(4)) {} else if (mode === 'cut') { pos = p0; cut = g.len - Math.max(0, vb - 14); }
+    ['#t4a', '#t4b', '#t4w', '#t4x', '#t4f'].forEach(k => $(k).setAttribute('d', D));
+    attr($('#t4w'), { 'stroke-dasharray': `${Math.max(0, pos)} 9999` });
+    show($('#t4x'), cut !== null); if (cut !== null) attr($('#t4x'), { 'stroke-dasharray': `0 ${cut} 9999` });
+    off = (off || 0) - rate * dt * .0022; $('#t4f').setAttribute('stroke-dashoffset', off); show($('#t4f'), rate !== 0);
+    $('#bub4').innerHTML = mode === 'cut' && cut - pos > 20 ? `<text class="t" x="${(IX + OX) / 2}" y="${g.top - 40}" text-anchor="middle" fill="#b35f00">공기</text>` : mode === 'fill' && f > .15 && f < 1 ? `<text class="t" x="${OX + 40}" y="${g.top + 16}" fill="#b35f00">공기</text>` : rate > 0 ? arrow(OX + 52, g.top + 30, 90, 90, 22, '#2f8fd8') : rate < 0 ? arrow(IX + 52, g.top + 30, 90, 90, 22, '#2f8fd8') : '';
+    attr($('#st4'), { y: BOT - s, height: s }); show($('#st4'), s > 1);
+    attr($('#wA4'), { y: yA(), height: va }); attr($('#wB4'), { y: yB(), height: vb });
+    $('#cA4').setAttribute('d', `M86 ${BOT - s - HA} V${BOT - s} H434 V${BOT - s - HA}`);
+    attr($('#nA4'), { y: va > 60 ? BOT - s - 24 : yA() - 16 }); $('#nA4').setAttribute('fill', va > 60 ? '#fff' : '#12507f'); $('#grip4').setAttribute('transform', `translate(60 ${BOT - s - HA / 2})`); attr($('#hitA4'), { y: BOT - s - HA - 30, height: HA + s + 30 });
+    show($('#syr4'), mode === 'fill' || mode === 'pinch'); show($('#pin4'), ['pinch', 'out', 'low', 'ready'].includes(mode)); $('#pin4').setAttribute('transform', `translate(${OX} ${oy - 44})`); $('#plg4').setAttribute('transform', `translate(0 ${f * 50})`); $('#syrW4').setAttribute('height', f >= 1 ? 46 : 0); show($('#pa4'), f < .15); show($('#hitS4'), mode === 'fill'); show($('#grip4'), mode === 'fill' || mode === 'flow');
+    // 두 물 높이 차이
+    const a = yA(), b = mode === 'flow' ? Math.min(yB(), OUT) : yB(), gap = Math.abs(b - a), m = (a + b) / 2, hi = Math.min(a, b), lo = Math.max(a, b);
+    $('#diff4').innerHTML = `<path d="M440 ${a} H690 M560 ${b} H750" stroke="#8ccdf2" stroke-width="6" stroke-dasharray="16 12"/>` + (gap > 50 ? `<path d="M620 ${hi + 8} V${lo - 8} M606 ${hi + 26} L620 ${hi + 6} L634 ${hi + 26} M606 ${lo - 26} L620 ${lo - 6} L634 ${lo - 26}" fill="none" stroke="#2476b8" stroke-width="7" stroke-linecap="round"/>` : '') + `<text class="t s" x="${gap > 50 ? 604 : 600}" y="${gap > 50 ? m + 14 : Math.max(a, b) + 50}" text-anchor="${gap > 50 ? 'end' : 'middle'}" fill="#2476b8">${gap < 6 ? '물 높이가 같아요' : '높이 차이'}</text>`;
+    const gh = clamp(Math.abs(rate) / 280, 0, 1) * 368; attr($('#gau4'), { y: 594 - gh, height: gh });
+  });
+  $('#re4').onclick = () => { sfx.pop(); reset(); };
+  function reset() { ended = false; P.reset(); hideEnd(4); fill(); }
+  reset();
+})();
+
+/* =========== 5. O/X 퀴즈 =========== */
+(() => {
+  const Q = [
+    { q: '공기는 물체를 아래쪽에서도 누른다.', a: true, ok: '맞아요! 공기는 위, 아래, 옆 모든 쪽에서 물체를 눌러요.', no: '다시 생각해 봐요. 공기는 위, 아래, 옆 모든 쪽에서 물체를 눌러요.' },
+    { q: '누르는 힘이 넓은 곳에 퍼지면 물체가 더 잘 뚫린다.', a: false, ok: '맞아요! 힘이 좁은 곳에 모여야 더 잘 뚫려요.', no: '다시 생각해 봐요. 뾰족한 압정은 힘이 좁은 곳에 모여 게시판에 쏙 들어가요.' },
+    { q: '정전기는 자석의 힘이다.', a: false, ok: '맞아요! 정전기는 물체를 서로 문지를 때 생기는 전기예요.', no: '다시 생각해 봐요. 정전기는 물체를 서로 문지를 때 생기는 전기예요.' },
+    { q: '관 속에 공기가 들어가 물줄기가 끊어지면, 물은 더 흐르지 않는다.', a: true, ok: '맞아요! 관 속 물이 한 줄로 이어져 있어야 계속 흘러요.', no: '다시 생각해 봐요. 물줄기가 끊어지면 뒤의 물이 따라오지 못해요.' },
+    { q: '사이펀 현상은 낮은 곳의 물이 높은 곳으로 계속 흐르는 현상이다.', a: false, ok: '맞아요! 높은 곳의 물이 낮은 곳으로 계속 흘러요.', no: '다시 생각해 봐요. 물은 높은 A수조에서 낮은 B수조로 흘렀어요.' }
+  ];
+  const qb = $('#q5'), fb = $('#fb5'), o = $('#o5'), x = $('#x5'), nx = $('#nx5'), re = $('#re5'), dots = $('#dots5');
+  let i = 0, lock = false;
+  dots.innerHTML = Q.map((_, j) => `<i>${j + 1}</i>`).join('');
+  function say(t, cls) { fb.className = 'qfb'; void fb.offsetWidth; fb.className = 'qfb ' + cls; fb.textContent = t; }
+  function ask() {
+    lock = false; o.disabled = x.disabled = false; o.classList.remove('pick'); x.classList.remove('pick'); nx.hidden = true;
+    qb.innerHTML = `<small>문제 ${i + 1} / ${Q.length}</small><span>${Q[i].q}</span>`;
+    fb.className = 'qfb'; fb.textContent = '맞으면 O, 틀리면 X를 눌러요!';
+    [...dots.children].forEach((d, j) => { d.className = j < i ? 'ok' : j === i ? 'now' : ''; });
+  }
+  function ans(v, btn, e) {
+    if (lock) return; audio();
+    if (v !== Q[i].a) { sfx.bad(); say(Q[i].no, 'bad'); return; }
+    lock = true; o.disabled = x.disabled = true; btn.classList.add('pick'); dots.children[i].className = 'ok';
+    say(Q[i].ok, 'good'); sparkle(e.clientX, e.clientY, 18);
+    if (i < Q.length - 1) { sfx.good(); nx.hidden = false; }
+    else { re.hidden = false; coach('#b5', '다섯 문제를 모두 풀었어요! 정말 잘했어요.'); finish(4, '#c5'); }
+  }
+  o.onclick = e => ans(true, o, e); x.onclick = e => ans(false, x, e);
+  nx.onclick = () => { i++; sfx.pop(); ask(); };
+  re.onclick = () => { i = 0; re.hidden = true; $('#c5').classList.remove('on'); sfx.pop(); ask(); };
+  ask();
+})();
+</script>
+</body>
+</html>
